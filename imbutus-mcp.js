@@ -291,13 +291,36 @@ function askUser(message) {
   })
 }
 
+function osDialog(question) {
+  const { spawnSync } = require('child_process')
+  try {
+    if (process.platform === 'darwin') {
+      const q = question.replace(/\\/g, '\\\\').replace(/"/g, '\\"')
+      const r = spawnSync('osascript', ['-e', `display dialog "${q}" buttons {"No", "Yes"} default button "No" with title "imbutus-mcp"`], { encoding: 'utf8' })
+      return r.status === 0 && /button returned:Yes/.test(r.stdout) ? true : false
+    }
+    if (process.platform === 'linux') {
+      for (const [bin, args] of [['zenity', ['--question', '--text', question]], ['kdialog', ['--yesno', question]]]) {
+        const r = spawnSync(bin, args)
+        if (!r.error) return r.status === 0
+      }
+    }
+  } catch {}
+  return null
+}
+
 async function confirmWrite(tool, args) {
-  const text = await askUser(`imbutus: run ${tool.name} with ${JSON.stringify(args)} on this account?`)
-  if (text.action === 'unsupported') {
-    return `refused: this client cannot show a confirmation prompt (MCP elicitation) — ${tool.name} was not run`
+  const question = `imbutus: run ${tool.name} with ${JSON.stringify(args)} on this account?`
+  if (clientElicit) {
+    const text = await askUser(question)
+    if (text.action === 'accept' && text.content && text.content.confirm === true) return ''
+    return `declined by user: ${tool.name} was not run`
   }
-  if (text.action === 'accept' && text.content && text.content.confirm === true) return ''
-  return `declined by user: ${tool.name} was not run`
+  const ok = osDialog(question)
+  if (ok === null) {
+    return `refused: no confirmation prompt available (client lacks MCP elicitation and no OS dialog tool found) — ${tool.name} was not run`
+  }
+  return ok ? '' : `declined by user: ${tool.name} was not run`
 }
 
 async function handle(req) {
@@ -347,7 +370,7 @@ async function setup() {
   fs.mkdirSync(path.dirname(CONFIG_PATH), { recursive: true })
   fs.writeFileSync(CONFIG_PATH, JSON.stringify({ api_key: key }, null, 2) + '\n', { mode: 0o600 })
   console.error(`saved ${CONFIG_PATH} (mode 600)`)
-  const entry = { command: 'npx', args: ['-y', 'imbutus-mcp'], env: {} }
+  const entry = { command: 'npx', args: ['-y', 'github:imbutus/imbutus-mcp'], env: {} }
   const piCfg = path.join(os.homedir(), '.pi', 'agent', 'mcp.json')
   let wrote = false
   if (process.argv.includes('--pi')) {

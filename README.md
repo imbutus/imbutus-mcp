@@ -17,14 +17,14 @@ elicitation gets a refusal and no action.
 ## Use it
 
 ```bash
-npx imbutus-mcp setup        # paste your api key once; it checks the key and saves it (mode 600)
-npx imbutus-mcp setup --pi   # also writes the entry into ~/.pi/agent/mcp.json
+npx -y github:imbutus/imbutus-mcp setup        # paste your api key once; it checks the key and saves it (mode 600)
+npx -y github:imbutus/imbutus-mcp setup --pi   # also writes the entry into ~/.pi/agent/mcp.json
 ```
 
 The entry it registers is the same for every MCP client:
 
 ```json
-{ "mcpServers": { "imbutus": { "command": "npx", "args": ["-y", "imbutus-mcp"], "env": {} } } }
+{ "mcpServers": { "imbutus": { "command": "npx", "args": ["-y", "github:imbutus/imbutus-mcp"], "env": {} } } }
 ```
 
 For Claude Desktop, paste that block into `~/Library/Application Support/Claude/claude_desktop_config.json`.
@@ -44,5 +44,5 @@ For a local checkout instead of npm: `IMBUTUS_API_KEY=<key> node imbutus-mcp.js`
 | `attack_vuln` | attack one recorded finding | asks yes/no |
 | `answer_auth` | answer a run's sign-in request with credentials | asks yes/no |
 
-Write tools send an MCP `elicitation/create` request; the client shows a yes/no form and the tool runs only on
-accept. A client without elicitation gets `refused` and no action.
+Write tools ask the user a yes/no question: through MCP elicitation when the client supports it, otherwise an OS
+dialog (macOS `osascript`, Linux `zenity`/`kdialog`). The tool runs only on yes; no prompt available means `refused`.
