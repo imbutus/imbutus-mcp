@@ -17,7 +17,7 @@ const fs = require('fs')
 const os = require('os')
 const path = require('path')
 const API = (process.env.IMBUTUS_API_BASE || 'https://imbutus.com/api').replace(/\/+$/, '')
-const VERSION = '1.2.0'
+const VERSION = '1.2.3'
 const CONFIG_PATH = path.join(process.env.XDG_CONFIG_HOME || path.join(os.homedir(), '.config'), 'imbutus-mcp', 'config.json')
 
 function savedKey() {

@@ -1,6 +1,6 @@
 {
   "name": "imbutus-mcp",
-  "version": "1.2.0",
+  "version": "1.2.3",
   "description": "MCP server for imbutus: check machines and runs, start runs and answer sign-in requests from an AI agent",
   "license": "MIT",
   "bin": {
@@ -19,5 +19,5 @@
     "security",
     "agent"
   ],
-  "mcpName": "com.imbutus/mcp"
+  "mcpName": "io.github.imbutus/imbutus-mcp"
 }

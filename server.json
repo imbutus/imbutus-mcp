@@ -1,13 +1,13 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
   "name": "io.github.imbutus/imbutus-mcp",
-  "description": "Security workflows on a dedicated Kali machine from an AI agent: list machines and runs, read findings and logs, start a scan or attack run with a yes/no confirmation.",
-  "version": "1.2.0",
+  "description": "Security workflows on Kali from an AI agent: machines, runs, findings, logs, start a run.",
+  "version": "1.2.3",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "imbutus-mcp",
-      "version": "1.2.0",
+      "version": "1.2.3",
       "transport": {
         "type": "stdio"
       }
