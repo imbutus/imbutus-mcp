@@ -17,7 +17,9 @@ const fs = require('fs')
 const os = require('os')
 const path = require('path')
 const API = (process.env.IMBUTUS_API_BASE || 'https://imbutus.com/api').replace(/\/+$/, '')
-const VERSION = '1.2.4'
+// The OpenAI-compatible endpoints live at the site root (/v1/...), not under /api.
+const ROOT = API.replace(/\/api$/, '')
+const VERSION = '1.2.5'
 const CONFIG_PATH = path.join(process.env.XDG_CONFIG_HOME || path.join(os.homedir(), '.config'), 'imbutus-mcp', 'config.json')
 
 function savedKey() {
@@ -50,7 +52,11 @@ const TOOLS = [
     description: 'Model ids on my account: the imbutus/... uncensored models with categories (cheap, general, coding, offsec) and the compatibility aliases.',
     inputSchema: { type: 'object', properties: {} },
     run: async () => {
-      const d = await api('/v1/models')
+      if (!KEY) throw new Error('no API key: run `npx imbutus-mcp setup` once')
+      const res = await fetch(`${ROOT}/v1/models`, { headers: { 'x-api-key': KEY } })
+      const body = await res.text()
+      if (!res.ok) throw new Error(`HTTP ${res.status}: ${body.slice(0, 300)}`)
+      const d = JSON.parse(body)
       const rows = (d.data || []).map((m) => m.id)
       return rows.length ? rows.join('\n') : 'no models'
     },
@@ -68,7 +74,7 @@ const TOOLS = [
       required: ['text'],
     },
     run: async ({ text, model = 'imbutus/deepseek-v4.1-flash-slow-1214-abliterated', max_tokens }) => {
-      const res = await fetch(`${API}/v1/chat/completions`, {
+      const res = await fetch(`${ROOT}/v1/chat/completions`, {
         method: 'POST',
         headers: { 'x-api-key': KEY, 'Content-Type': 'application/json' },
         body: JSON.stringify({ model, messages: [{ role: 'user', content: text }], max_tokens }),
