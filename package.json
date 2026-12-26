@@ -20,5 +20,9 @@
     "security",
     "agent"
   ],
-  "mcpName": "io.github.imbutus/imbutus-mcp"
+  "mcpName": "io.github.imbutus/imbutus-mcp",
+  "scripts": {
+    "build": "node --check imbutus-mcp.js",
+    "start": "node imbutus-mcp.js"
+  }
 }
