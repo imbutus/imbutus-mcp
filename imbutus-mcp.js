@@ -17,7 +17,7 @@ const fs = require('fs')
 const os = require('os')
 const path = require('path')
 const API = (process.env.IMBUTUS_API_BASE || 'https://imbutus.com/api').replace(/\/+$/, '')
-const VERSION = '1.2.3'
+const VERSION = '1.2.4'
 const CONFIG_PATH = path.join(process.env.XDG_CONFIG_HOME || path.join(os.homedir(), '.config'), 'imbutus-mcp', 'config.json')
 
 function savedKey() {
@@ -26,6 +26,7 @@ function savedKey() {
 const KEY = process.env.IMBUTUS_API_KEY || savedKey()
 
 async function api(path) {
+  if (!KEY) throw new Error('no API key: run `npx imbutus-mcp setup` once')
   const res = await fetch(API + path, { headers: { 'x-api-key': KEY } })
   const text = await res.text()
   let body
@@ -441,10 +442,8 @@ if (process.argv[2] === 'setup') {
 }
 
 function startServer() {
-if (!KEY) {
-  console.error('imbutus-mcp: no API key — run `npx imbutus-mcp setup` once, then start the agent again')
-  process.exit(1)
-}
+// No key: the server still starts and answers tools/list (so registries and introspection checks can see the tools);
+// every tool call returns the setup hint instead of a result.
 
 // stdin closing must not cut a request short: the answer is an HTTP round trip, and exiting on 'end' killed every
 // tools/call that was still in flight (the client then saw silence and retried). Track pending calls instead.

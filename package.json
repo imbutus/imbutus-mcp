@@ -1,6 +1,6 @@
 {
   "name": "imbutus-mcp",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "description": "MCP server for imbutus: check machines and runs, start runs and answer sign-in requests from an AI agent",
   "license": "MIT",
   "bin": {
@@ -8,7 +8,8 @@
   },
   "files": [
     "imbutus-mcp.js",
-    "README.md"
+    "README.md",
+    "Dockerfile"
   ],
   "engines": {
     "node": ">=18"
