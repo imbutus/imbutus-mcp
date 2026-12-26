@@ -1,0 +1,23 @@
+{
+  "name": "imbutus-mcp",
+  "version": "1.1.0",
+  "description": "MCP server for imbutus: check machines and runs, start runs and answer sign-in requests from an AI agent",
+  "license": "MIT",
+  "bin": {
+    "imbutus-mcp": "imbutus-mcp.js"
+  },
+  "files": [
+    "imbutus-mcp.js",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mcp",
+    "imbutus",
+    "security",
+    "agent"
+  ],
+  "mcpName": "com.imbutus/mcp"
+}
