@@ -28,7 +28,7 @@ The entry it registers is the same for every MCP client:
 ```
 
 For Claude Desktop, paste that block into `~/Library/Application Support/Claude/claude_desktop_config.json`.
-For a local checkout instead of npm: `IMBUTUS_API_KEY=<key> node mcp/imbutus-mcp.js`.
+For a local checkout instead of npm: `IMBUTUS_API_KEY=<key> node imbutus-mcp.js`.
 
 ## Tools
 
