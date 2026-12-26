@@ -17,7 +17,7 @@ const fs = require('fs')
 const os = require('os')
 const path = require('path')
 const API = (process.env.IMBUTUS_API_BASE || 'https://imbutus.com/api').replace(/\/+$/, '')
-const VERSION = '1.1.0'
+const VERSION = '1.2.0'
 const CONFIG_PATH = path.join(process.env.XDG_CONFIG_HOME || path.join(os.homedir(), '.config'), 'imbutus-mcp', 'config.json')
 
 function savedKey() {
@@ -44,6 +44,39 @@ function runLine(r) {
 }
 
 const TOOLS = [
+  {
+    name: 'list_models',
+    description: 'Model ids on my account: the imbutus/... uncensored models with categories (cheap, general, coding, offsec) and the compatibility aliases.',
+    inputSchema: { type: 'object', properties: {} },
+    run: async () => {
+      const d = await api('/v1/models')
+      const rows = (d.data || []).map((m) => m.id)
+      return rows.length ? rows.join('\n') : 'no models'
+    },
+  },
+  {
+    name: 'chat',
+    description: 'One chat completion from an imbutus model (OpenAI-compatible, billed per token on my balance). Pass a model id from list_models or omit it for the default cheap model.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        text: { type: 'string', description: 'the user message' },
+        model: { type: 'string', description: 'model id; default imbutus/deepseek-v4.1-flash-slow-1214-abliterated' },
+        max_tokens: { type: 'number' },
+      },
+      required: ['text'],
+    },
+    run: async ({ text, model = 'imbutus/deepseek-v4.1-flash-slow-1214-abliterated', max_tokens }) => {
+      const res = await fetch(`${API}/v1/chat/completions`, {
+        method: 'POST',
+        headers: { 'x-api-key': KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ model, messages: [{ role: 'user', content: text }], max_tokens }),
+      })
+      const body = await res.text()
+      if (!res.ok) return `HTTP ${res.status}: ${body.slice(0, 400)}`
+      try { return JSON.parse(body).choices?.[0]?.message?.content ?? body.slice(0, 400) } catch { return body.slice(0, 400) }
+    },
+  },
   {
     name: 'list_machines',
     description: 'Kali machines on my account: id, name, ip, status, tier with the concurrency that tier buys (high = 6 runs, 2 browsers), how many runs are running right now, and the reason a machine is not running.',

@@ -8,6 +8,8 @@ elicitation gets a refusal and no action.
 
 | Tool | What it answers |
 |---|---|
+| `list_models` | model ids with categories; the `imbutus/...` uncensored models | no |
+| `chat` | one chat completion from an imbutus model, billed per token | no (per-token) |
 | `list_machines` | machines, their status, and the reason a machine is not running |
 | `list_runs` | recent runs (`machine`, `status`, `limit`) with step cursor and waiting reason |
 | `run_status` | one run: plan, cursor, spend, the auth question it is parked on |
@@ -34,6 +36,8 @@ For a local checkout instead of npm: `IMBUTUS_API_KEY=<key> node imbutus-mcp.js`
 
 | Tool | What it answers | Spends? |
 |---|---|---|
+| `list_models` | model ids with categories; the `imbutus/...` uncensored models | no |
+| `chat` | one chat completion from an imbutus model, billed per token | no (per-token) |
 | `list_machines` | machines, status, tier and its concurrency, live running count | no |
 | `list_runs` | recent runs, filter by machine/status | no |
 | `run_status` | one run: plan, cursor, spend, pending auth question | no |
