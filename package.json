@@ -1,7 +1,7 @@
 {
   "name": "imbutus-mcp",
-  "version": "1.2.5",
-  "description": "MCP server for imbutus: check machines and runs, start runs and answer sign-in requests from an AI agent",
+  "version": "1.2.6",
+  "description": "MCP server for imbutus: check machines and runs, start runs and answer sign-in requests from an AI agent. mcprush.com-20d2d22cc55f3fb2d8e80067",
   "license": "MIT",
   "bin": {
     "imbutus-mcp": "imbutus-mcp.js"
